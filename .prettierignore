@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+build
+.vercel
+*.log
+.env*.local
+.DS_Store
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

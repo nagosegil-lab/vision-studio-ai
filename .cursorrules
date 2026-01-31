@@ -1,0 +1,15 @@
+תמיד תשתמש ב-TypeScript.
+תדאג שהעיצוב יהיה נקי ויוקרתי כמו Apple.
+תשתמש ב-functional components ו-Tailwind CSS לעיצוב.
+ודא שעיצוב mobile-first responsive.
+יישם Luxury Dark Mode aesthetic (Slate-950 backgrounds, Gold/Amber accents).
+ודא שהקוד נקי, קריא ומודולרי.
+תמיד טיפול נכון בשגיאות ובמקרי קצה.
+
+Always use TypeScript.
+Ensure the design is clean and premium like Apple.
+Use functional components and Tailwind CSS for styling.
+Ensure mobile-first responsive design.
+Implement a 'Luxury Dark Mode' aesthetic (Slate-950 backgrounds, Gold/Amber accents).
+Ensure code is clean, readable, and modular.
+Always handle errors and edge cases properly.

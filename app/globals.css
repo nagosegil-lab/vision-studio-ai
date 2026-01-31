@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff; /* white */
+  --foreground: #1e293b; /* slate-800 */
+  --accent: #2563eb; /* blue-600 */
+  --accent-dark: #1e40af; /* blue-800 */
+  --primary: #3b82f6; /* blue-500 */
+  --secondary: #64748b; /* slate-500 */
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .luxury-gradient {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  }
+  
+  .luxury-border {
+    border-color: rgba(37, 99, 235, 0.2);
+  }
+  
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+}
+
+/* Serif font for special text */
+.font-serif {
+  font-family: 'Georgia', 'Times New Roman', serif;
+}

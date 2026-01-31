@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model for managing customers and credits
+model User {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  name      String?
+  credits   Int      @default(50)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Stripe subscription billing
+  stripeCustomerId           String?   @unique
+  stripeSubscriptionId       String?   @unique
+  subscriptionStatus         String?   // active, trialing, past_due, canceled, unpaid
+  subscriptionCurrentPeriodEnd DateTime?
+  monthlyCredits             Int?
+  
+  transactions Transaction[]
+  images       Image[]
+
+  @@map("users")
+}
+
+// Transaction model for Stripe payments
+model Transaction {
+  id            String   @id @default(cuid())
+  userId        String
+  stripeId      String   @unique
+  amount        Int      // in cents
+  credits       Int
+  status        String   // pending, completed, failed
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("transactions")
+}
+
+// Image model for storing processed images
+model Image {
+  id            String   @id @default(cuid())
+  userId        String
+  originalUrl   String
+  processedUrl  String?
+  style         String   // luxury, nature, minimalist
+  upscaled      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("images")
+}
+
+// AgentAction model for storing autonomous agent actions
+model AgentAction {
+  id           String   @id @default(cuid())
+  timestamp    DateTime @default(now())
+  type         String   // refund, marketing, stats, error_handling, webhook, retention, upsell, quality_control, viral_growth
+  action       String
+  details      Json     // Store all action details as JSON
+  userId       String?
+  status       String   @default("success") // success, error, pending
+  errorMessage String?
+  createdAt    DateTime @default(now())
+
+  @@index([type])
+  @@index([userId])
+  @@index([timestamp])
+  @@map("agent_actions")
+}
